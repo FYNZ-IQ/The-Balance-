@@ -1,0 +1,21 @@
+{% extends "layout.njk" %}
+{% block content %}
+<div class="narrow">
+<h1>Set up your account</h1>
+<p>Welcome, {{ person.name }}. Choose a password and connect an authenticator app (Google Authenticator, Microsoft Authenticator or similar).</p>
+{% if errors %}<div class="alert"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+<form method="post" action="/setup/{{ token }}" class="stack">
+  <input type="hidden" name="_csrf" value="{{ csrf }}">
+  <label for="password">New password (at least 12 characters)</label>
+  <input id="password" name="password" type="password" minlength="12" required autocomplete="new-password">
+  <label for="password2">Type it again</label>
+  <input id="password2" name="password2" type="password" minlength="12" required autocomplete="new-password">
+  <p><b>Scan this code</b> with your authenticator app.</p>
+  <img class="qr" src="{{ qr }}" alt="QR code for your authenticator app" width="220" height="220">
+  <p class="muted">Can't scan? Enter this key by hand: <code class="key">{{ secret }}</code></p>
+  <label for="code">Then type the 6-digit code it shows</label>
+  <input id="code" name="code" inputmode="numeric" pattern="[0-9 ]{6,7}" maxlength="7" required autocomplete="one-time-code">
+  <button class="btn" type="submit">Finish setup</button>
+</form>
+</div>
+{% endblock %}

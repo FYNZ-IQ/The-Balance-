@@ -1,0 +1,7 @@
+{% extends "layout.njk" %}
+{% block content %}
+<h1>Setup link for {{ person.name }}</h1>
+<p>Send this link to {{ person.email }} through a private channel. It works once and expires in 48 hours. It will not be shown again.</p>
+<p><code class="key wrapall">{{ link }}</code></p>
+<p><a href="/admin/users">Back to people</a></p>
+{% endblock %}

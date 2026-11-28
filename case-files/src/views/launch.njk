@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Files</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="launch">
+<main class="narrow">
+  <h1>Case Files</h1>
+  {% if enabled %}
+  <p id="status">Checking your GoHighLevel sign-in…</p>
+  <p><a id="open" class="btn" href="#" target="_blank" rel="noopener" hidden>Open Case Files</a></p>
+  <p class="muted">Case Files opens in a new tab. You will still need your Case Files password and authenticator code.</p>
+  <script src="/static/launch.js"></script>
+  {% else %}
+  <p>Sign-on from GoHighLevel is not set up yet. <a href="/login" target="_blank" rel="noopener">Open Case Files</a> in a new tab instead.</p>
+  {% endif %}
+</main>
+</body>
+</html>

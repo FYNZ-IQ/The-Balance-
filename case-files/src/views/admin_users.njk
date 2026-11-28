@@ -1,0 +1,39 @@
+{% extends "layout.njk" %}
+{% block content %}
+<h1>People</h1>
+<form method="post" action="/admin/users" class="panel grid-form">
+  <input type="hidden" name="_csrf" value="{{ csrf }}">
+  <div><label for="name">Name</label><input id="name" name="name" required maxlength="120"></div>
+  <div><label for="email">Email (the same one they use in GoHighLevel)</label><input id="email" name="email" type="email" required></div>
+  <div><label for="role">Role</label><select id="role" name="role">{% for r in roles %}<option value="{{ r[0] }}">{{ r[1] }}</option>{% endfor %}</select></div>
+  <div class="end"><button class="btn">Add person</button></div>
+</form>
+<div class="tablewrap"><table>
+  <thead><tr><th>Name</th><th>Role</th><th>Status</th><th>Open cases</th><th>Last sign-in</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for p in people %}
+  <tr class="{{ '' if p.active else 'inactive' }}">
+    <td><b>{{ p.name }}</b><br><span class="muted">{{ p.email }}</span></td>
+    <td>
+      <form method="post" action="/admin/users/{{ p.id }}/role" class="inline">
+        <input type="hidden" name="_csrf" value="{{ csrf }}">
+        <label class="sr" for="role-{{ p.id }}">Role for {{ p.name }}</label>
+        <select id="role-{{ p.id }}" name="role" {% if not p.active %}disabled{% endif %}>{% for r in roles %}<option value="{{ r[0] }}" {% if r[0] == p.role %}selected{% endif %}>{{ r[1] }}</option>{% endfor %}</select>
+        {% if p.active %}<button class="link">Save</button>{% endif %}
+      </form>
+    </td>
+    <td>{% if not p.active %}<span class="pill">Deactivated</span>{% elif not p.totp_enabled %}<span class="pill amber">Setup pending</span>{% elif p.locked_until %}<span class="pill risk-high">Locked</span>{% else %}<span class="pill ok">Active</span>{% endif %}</td>
+    <td>{{ p.cases }}</td>
+    <td class="nowrap">{{ (p.last_login_at | dt) or '—' }}</td>
+    <td class="actions">
+      {% if p.active %}
+      <form method="post" action="/admin/users/{{ p.id }}/reset" class="inline"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="link">New setup link</button></form>
+      {% if p.locked_until %}<form method="post" action="/admin/users/{{ p.id }}/unlock" class="inline"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="link">Unlock</button></form>{% endif %}
+      {% if p.id != user.id %}<form method="post" action="/admin/users/{{ p.id }}/deactivate" class="inline"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="link danger">Deactivate</button></form>{% endif %}
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

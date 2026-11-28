@@ -1,0 +1,30 @@
+{% extends "layout.njk" %}
+{% block content %}
+<div class="row-between">
+  <h1>Cases</h1>
+  <form method="get" action="/cases" class="search">
+    <label for="q" class="sr">Find a case code</label>
+    <input id="q" name="q" value="{{ q }}" placeholder="Case code, e.g. TB-2026-0142">
+    <button class="btn ghost">Find</button>
+  </form>
+</div>
+{% if cases.length %}
+<div class="tablewrap"><table>
+  <thead><tr><th>Case code</th><th>Type</th><th>Risk</th><th>Status</th><th>Team</th><th>Updated</th></tr></thead>
+  <tbody>
+  {% for c in cases %}
+  <tr>
+    <td><a href="/cases/{{ c.case_code }}" class="mono">{{ c.case_code }}</a></td>
+    <td>{{ c.case_type or '—' }}</td>
+    <td>{% if c.risk_level %}<span class="pill risk-{{ c.risk_level | lower }}">{{ c.risk_level }}</span>{% else %}—{% endif %}</td>
+    <td>{{ c.status }}</td>
+    <td>{{ c.team or 'Not assigned' }}</td>
+    <td class="nowrap">{{ c.updated_at | dt }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}
+<p class="empty">No cases to show. Cases appear here when the Case Coordinator assigns a team in GoHighLevel.</p>
+{% endif %}
+{% endblock %}
