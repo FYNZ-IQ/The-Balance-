@@ -14,7 +14,7 @@
 <header class="site-header">
   <div class="wrap site-header__bar">
     <a class="brand" href="index.html">
-      <img class="brand__mark" src="assets/img/mark.svg" alt="" width="36" height="36">
+      <img class="brand__mark" src="assets/img/logo-mark.png" alt="" width="57" height="36">
       <span class="brand__name">The Balance Organization</span>
     </a>
     <nav class="site-nav" id="site-nav" aria-label="Main" data-open="false">
@@ -22,6 +22,7 @@
           <li><a href="who-we-are.html">Who We Are</a></li>
           <li><a href="what-we-do.html">What We Do</a></li>
           <li><a href="who-we-serve.html">Who We Serve</a></li>
+          <li><a href="honorary-members.html">Honorary Members</a></li>
           <li><a href="volunteer.html" aria-current="page">Volunteer</a></li>
           <li><a href="donate.html">Donate</a></li>
           <li><a href="impact.html">Impact</a></li>
@@ -42,8 +43,8 @@
   </div>
   <div class="lang-notice" id="lang-notice" hidden>
     <div class="wrap">
-      <p><span lang="am">የአማርኛ ገጾች በዝግጅት ላይ ናቸው። እባክዎ ይደውሉልን፦ <a href="tel:+251110000000">+251 11 000 0000</a>።</span><br>
-      <span lang="en">Our Amharic pages are being prepared. Please call us on <a href="tel:+251110000000">+251 11 000 0000</a>.</span></p>
+      <p><span lang="am">የአማርኛ ገጾች በዝግጅት ላይ ናቸው። እባክዎ ይደውሉልን፦ <a href="tel:+251907096712">+251 907 096 712</a>።</span><br>
+      <span lang="en">Our Amharic pages are being prepared. Please call us on <a href="tel:+251907096712">+251 907 096 712</a>.</span></p>
       <button type="button" data-close-lang-notice>Close</button>
     </div>
   </div>
@@ -60,16 +61,6 @@
       <a class="btn btn--secondary" href="#lawyers">For Lawyers</a>
       <a class="btn btn--secondary" href="#psychologists">For Psychologists</a>
     </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <span class="eyebrow">How it works</span>
-    <h2>Every case is handled by a pair</h2>
-    <hr class="rule">
-    <p class="measure">Each client is assigned one lawyer and one psychologist. You plan the case together, share what is relevant with the client's consent, and decide jointly on pace. You are never the only professional in the room.</p>
-    <p class="measure">A senior staff lawyer and a senior clinical psychologist oversee all volunteer work. You will not be left to carry a difficult matter alone.</p>
   </div>
 </section>
 
@@ -143,12 +134,23 @@
   </div>
 </section>
 
+<section class="section" id="how-every-case-works">
+  <div class="wrap">
+    <span class="eyebrow">Please read before you apply</span>
+    <h2>How every case works</h2>
+    <hr class="rule">
+    <p class="measure">The Balance Organization works free of charge on every case type: divorce mediation, co-parenting, child custody and protection, gender-based violence (GBV), other human rights violations, prison cases, and therapy-only clients.</p>
+    <p class="measure">All cases follow one pathway, and every client has a lawyer and a psychologist assigned together. You plan the case with your partner, share what is relevant with the client's consent, and decide jointly on pace. You are never the only professional in the room.</p>
+    <p class="measure">A senior staff lawyer reviews all legal work, and a senior clinical psychologist supervises all clinical work every two weeks. Our case coordinator pairs each lawyer and psychologist, tracks every case, and holds monthly joint case reviews. You will not be left to carry a difficult matter alone.</p>
+  </div>
+</section>
+
 <section class="section section--white" id="apply">
   <div class="wrap">
     <span id="apply-lawyer"></span><span id="apply-psychologist"></span>
     <h2>Apply</h2>
-    <p class="measure">Tell us who you are and how much time you have. We will reply within a week to arrange a conversation.</p>
-    <form class="form mt-3" method="post" action="#" data-site-form
+    <p class="measure">Please read <a href="#how-every-case-works">How every case works</a> above first. Then tell us who you are and how much time you have. We will reply within a week to arrange a conversation.</p>
+    <form class="form mt-3" method="post" action="#" enctype="multipart/form-data" data-site-form
           data-success="&lt;h3&gt;Thank you for applying.&lt;/h3&gt;&lt;p&gt;We will reply within a week to arrange a conversation and confirm the next training dates.&lt;/p&gt;">
       <fieldset>
         <legend>I am applying as a</legend>
@@ -171,13 +173,64 @@
           <input type="tel" id="v-phone" name="phone" required autocomplete="tel">
         </div>
         <div class="field">
-          <label for="v-licence">Licence or registration number</label>
-          <input type="text" id="v-licence" name="licence" required>
+          <label for="v-years">Years in practice</label>
+          <select id="v-years" name="years_in_practice" required>
+            <option value="" selected disabled>Choose</option>
+            <option value="3">3 years</option>
+            <option value="4">4 years</option>
+            <option value="5">5 years</option>
+            <option value="6">6 years</option>
+            <option value="7">7 years</option>
+            <option value="8">8 years</option>
+            <option value="9">9 years</option>
+            <option value="10">10 years</option>
+            <option value="11">11 years</option>
+            <option value="12">12 years</option>
+            <option value="13">13 years</option>
+            <option value="14">14 years</option>
+            <option value="15">15 years</option>
+            <option value="16">16 years</option>
+            <option value="17">17 years</option>
+            <option value="18">18 years</option>
+            <option value="19">19 years</option>
+            <option value="20">20 years or more</option>
+          </select>
         </div>
       </div>
+
+      <fieldset class="role-fields" data-role-fields="lawyer">
+        <legend>For lawyers</legend>
+        <div class="field">
+          <label for="v-licence-lawyer">Licence number <span class="hint">Six digits, written like this: 1234/56</span></label>
+          <input type="text" id="v-licence-lawyer" name="licence_number" data-required
+                 pattern="[0-9]{4}/[0-9]{2}" maxlength="7" placeholder="****/**" inputmode="numeric"
+                 title="Six digits in the form 1234/56">
+        </div>
+        <fieldset>
+          <legend>Licence type</legend>
+          <div class="choice">
+            <label><input type="radio" name="licence_type" value="federal-all-instances" data-required> Licensed for all federal instance courts</label>
+            <label><input type="radio" name="licence_type" value="federal-first-instance"> Licensed for all federal first instance courts</label>
+            <label><input type="radio" name="licence_type" value="regional-first-instance"> Licensed for regional first instance courts</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="v-licence-file">Attach your licence <span class="hint">A photo or scan. PDF, JPG or PNG.</span></label>
+          <input type="file" id="v-licence-file" name="licence_file" accept=".pdf,.jpg,.jpeg,.png,image/*,application/pdf" data-required>
+        </div>
+      </fieldset>
+
+      <fieldset class="role-fields" data-role-fields="psychologist">
+        <legend>For psychologists</legend>
+        <div class="field">
+          <label for="v-licence-psych">Licence or registration number</label>
+          <input type="text" id="v-licence-psych" name="registration_number" data-required>
+        </div>
+      </fieldset>
+
       <div class="field">
-        <label for="v-experience">Years in practice and main areas of work</label>
-        <textarea id="v-experience" name="experience" rows="3" required></textarea>
+        <label for="v-areas">Main areas of work <span class="hint">For example: family law, custody, GBV, human rights, trauma, couples and family therapy.</span></label>
+        <textarea id="v-areas" name="areas_of_work" rows="3" required></textarea>
       </div>
       <div class="field">
         <label for="v-hours">Hours you can offer per month</label>
@@ -218,7 +271,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="index.html">
-          <img class="brand__mark" src="assets/img/mark.svg" alt="" width="36" height="36">
+          <img class="brand__mark" src="assets/img/logo-mark.png" alt="" width="57" height="36">
           <span class="brand__name">The Balance Organization<small>Where the law meets psychology</small></span>
         </a>
         <p>An Ethiopian non-profit in Addis Ababa. We provide free legal aid and psychological care together, so that no one has to choose between justice and healing.</p>
@@ -238,6 +291,7 @@
         <ul>
           <li><a href="donate.html">Donate</a></li>
           <li><a href="volunteer.html">Volunteer</a></li>
+          <li><a href="honorary-members.html">Honorary Members</a></li>
           <li><a href="impact.html">Impact &amp; Reports</a></li>
           <li><a href="advocacy.html">Advocacy &amp; Documentation</a></li>
         </ul>
@@ -245,8 +299,8 @@
       <div>
         <h2>Reach us</h2>
         <ul>
-          <li><a href="tel:+251110000000">+251 11 000 0000</a></li>
-          <li><a href="tel:+251900000000">Hotline: +251 90 000 0000</a></li>
+          <li><a href="tel:+251907096712">+251 907 096 712</a></li>
+          <li><a href="tel:+251907096712">Hotline: +251 907 096 712</a></li>
           <li><a href="mailto:help@thebalance-ethiopia.org">help@thebalance-ethiopia.org</a></li>
           <li>Addis Ababa, Ethiopia</li>
         </ul>
