@@ -9,6 +9,7 @@ on:
       - claude/balance-organization-website-bp71xy
     paths-ignore:
       - "README.md"
+      - "case-files/**"
   workflow_dispatch:
 
 permissions:
@@ -33,10 +34,12 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Collect site files (the case-files app is not part of the website)
+        run: rsync -a --exclude '.git' --exclude '.github' --exclude 'case-files' ./ _site/
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

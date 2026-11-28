@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ title }} · The Balance Case Files</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="/">The Balance <span>Case Files</span></a>
+    {% if user %}
+    <nav>
+      {% if user.role != 'system_admin' %}<a href="/cases">Cases</a>{% endif %}
+      {% if can.manageUsers %}<a href="/admin/users">People</a>{% endif %}
+      {% if can.viewAudit %}<a href="/admin/audit">Audit log</a>{% endif %}
+      <span class="who">{{ user.name }}</span>
+      <form method="post" action="/logout" class="inline"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="link">Sign out</button></form>
+    </nav>
+    {% endif %}
+  </div>
+</header>
+<main class="wrap">
+{% block content %}{% endblock %}
+</main>
+<footer class="foot wrap">Confidential. Every view and change is recorded. Sessions end after 15 minutes without activity.</footer>
+</body>
+</html>

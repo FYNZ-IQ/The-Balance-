@@ -1,0 +1,104 @@
+{% extends "layout.njk" %}
+{% block content %}
+<p class="crumbs"><a href="/cases">Cases</a></p>
+<div class="case-head">
+  <h1 class="mono">{{ c.case_code }}</h1>
+  <div class="facts">
+    {% if clientLabel %}<span>Client: <b>{{ clientLabel }}</b></span>{% endif %}
+    <span>Type: <b>{{ c.case_type or '—' }}</b></span>
+    <span>Risk: {% if c.risk_level %}<span class="pill risk-{{ c.risk_level | lower }}">{{ c.risk_level }}</span>{% else %}—{% endif %}</span>
+    <span>Status: <b>{{ c.status }}</b></span>
+  </div>
+  <p class="muted">Team: {% for t in team %}{{ t.name }} ({{ t.role_on_case | replace('_', ' ') }}){% if not loop.last %}, {% endif %}{% else %}not assigned yet{% endfor %}</p>
+</div>
+
+{% if canEmergency %}
+<section class="panel warn">
+  <h2>Emergency access</h2>
+  <p>You can see this case's team and status, but not its content. Emergency access opens everything for {{ emergencyHours }} hours. It is recorded and the Ethics Committee is told.</p>
+  <form method="post" action="/cases/{{ c.case_code }}/emergency" class="stack">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <label for="reason">Why is emergency access needed?</label>
+    <textarea id="reason" name="reason" rows="3" minlength="20" required></textarea>
+    <button class="btn danger">Open with emergency access</button>
+  </form>
+</section>
+{% endif %}
+
+{% if readable.length %}
+<section id="notes">
+  <h2>Notes</h2>
+  {% if writable.length %}
+  <form method="post" action="/cases/{{ c.case_code }}/notes" class="panel stack">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <label for="category">Section</label>
+    <select id="category" name="category">{% for cat in writable %}<option value="{{ cat }}">{{ CATEGORY_LABELS[cat] }}</option>{% endfor %}</select>
+    <label for="body">Note</label>
+    <textarea id="body" name="body" rows="5" required maxlength="50000"></textarea>
+    <p class="muted">Notes cannot be edited or deleted. To correct one, add a new note.</p>
+    <button class="btn">Add note</button>
+  </form>
+  {% endif %}
+  {% for n in notes %}
+  <article class="note">
+    <header><span class="pill">{{ CATEGORY_LABELS[n.category] }}</span> <b>{{ n.author }}</b> <span class="muted">{{ n.created_at | dt }}</span>{% if n.corrects_id %} <span class="muted">· correction</span>{% endif %}</header>
+    <div class="body">{{ n.body }}</div>
+  </article>
+  {% else %}
+  <p class="empty">No notes yet in the sections you can see.</p>
+  {% endfor %}
+</section>
+
+<section id="documents">
+  <h2>Documents</h2>
+  {% if writable.length %}
+  <form method="post" action="/cases/{{ c.case_code }}/documents" enctype="multipart/form-data" class="panel stack">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <label for="dcat">Section</label>
+    <select id="dcat" name="category">{% for cat in writable %}<option value="{{ cat }}">{{ CATEGORY_LABELS[cat] }}</option>{% endfor %}</select>
+    <label for="file">File (PDF, Word, image, text or audio, up to {{ maxUploadMb }} MB)</label>
+    <input id="file" name="file" type="file" required>
+    <button class="btn">Upload</button>
+  </form>
+  {% endif %}
+  {% if docs.length %}
+  <div class="tablewrap"><table>
+    <thead><tr><th>File</th><th>Section</th><th>Size</th><th>Added by</th><th>Date</th></tr></thead>
+    <tbody>{% for d in docs %}
+      <tr><td><a href="/cases/{{ c.case_code }}/documents/{{ d.id }}">{{ d.filename }}</a></td><td>{{ CATEGORY_LABELS[d.category] }}</td><td class="nowrap">{{ (d.size_bytes / 1024) | round(0) }} KB</td><td>{{ d.uploader }}</td><td class="nowrap">{{ d.created_at | dt }}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}<p class="empty">No documents yet in the sections you can see.</p>{% endif %}
+</section>
+{% endif %}
+
+<section id="access">
+  <h2>Access</h2>
+  <p class="muted">You can see: {% for cat in readable %}{{ CATEGORY_LABELS[cat] }}{% if not loop.last %}, {% endif %}{% else %}case summary only{% endfor %}.
+  {% if hiddenCategories.length %}Hidden from you: {% for cat in hiddenCategories %}{{ CATEGORY_LABELS[cat] }}{% if not loop.last %}, {% endif %}{% endfor %}.{% endif %}</p>
+  {% if grants.length %}
+  <div class="tablewrap"><table>
+    <thead><tr><th>Person</th><th>Can read</th><th>Type</th><th>Reason</th><th>Until</th><th></th></tr></thead>
+    <tbody>{% for g in grants %}
+    <tr><td>{{ g.person }}</td><td>{% for cat in g.categories %}{{ CATEGORY_LABELS[cat] }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+      <td>{{ 'Emergency' if g.kind == 'emergency' else 'Granted by ' + g.granted_by }}</td><td>{{ g.reason }}</td><td class="nowrap">{{ g.expires_at | dt }}</td>
+      <td><form method="post" action="/cases/{{ c.case_code }}/grants/{{ g.id }}/revoke" class="inline"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="link">End</button></form></td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% endif %}
+  {% if grantable.length %}
+  <form method="post" action="/cases/{{ c.case_code }}/grants" class="panel stack">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <p><b>Let someone read the {{ CATEGORY_LABELS[grantable[0]] | lower }} on this case</b></p>
+    <input type="hidden" name="category" value="{{ grantable[0] }}">
+    <label for="user_id">Person</label>
+    <select id="user_id" name="user_id">{% for p in grantees %}<option value="{{ p.id }}">{{ p.name }} ({{ p.role | replace('_', ' ') }})</option>{% endfor %}</select>
+    <label for="days">For how many days</label>
+    <input id="days" name="days" type="number" min="1" max="90" value="7">
+    <label for="greason">Reason</label>
+    <input id="greason" name="reason" required maxlength="500">
+    <button class="btn ghost">Give access</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

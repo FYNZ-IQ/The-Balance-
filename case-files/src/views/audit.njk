@@ -1,0 +1,20 @@
+{% extends "layout.njk" %}
+{% block content %}
+<h1>Audit log</h1>
+{% if chain.ok %}<p class="ok-line">Integrity check passed: all {{ chain.count }} entries are unchanged.</p>
+{% else %}<p class="alert">Integrity check failed at entry {{ chain.brokenAt }}. The log may have been tampered with. Tell the Ethics Committee.</p>{% endif %}
+<form method="get" action="/admin/audit" class="search">
+  <label for="case" class="sr">Case code</label><input id="case" name="case" value="{{ q.case }}" placeholder="Case code">
+  <label for="action" class="sr">Action</label><input id="action" name="action" value="{{ q.action }}" placeholder="Action, e.g. emergency">
+  <button class="btn ghost">Filter</button>
+</form>
+<div class="tablewrap"><table>
+  <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Case</th><th>Detail</th><th>IP</th></tr></thead>
+  <tbody>{% for e in events %}
+    <tr class="{{ 'flag' if e.action.indexOf('emergency') == 0 or e.action.indexOf('refused') != -1 or e.action == 'login.lockout' }}">
+      <td class="nowrap">{{ e.at | dt }}</td><td>{{ e.person or '—' }}</td><td class="mono">{{ e.action }}</td>
+      <td>{% if e.case_code %}<span class="mono">{{ e.case_code }}</span>{% endif %}</td>
+      <td class="detail">{{ e.target or '' }} {{ e.detail | dump if e.detail and (e.detail | dump) != '{}' }}</td><td class="mono">{{ e.ip }}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% endblock %}
