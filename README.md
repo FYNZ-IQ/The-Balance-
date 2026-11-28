@@ -99,14 +99,25 @@ Also review:
 
 ## Forms
 
-The three forms (Get Help, Volunteer, Contact) and the donation form post to `action="#"`.
-With that value the script shows a confirmation message on the page and sends nothing.
-To connect a backend, set each form's `action` to your endpoint (for example a Formspree URL,
-or add the `netlify` attribute on Netlify). The script then lets the browser submit normally.
+All forms are GoHighLevel (GHL) forms embedded as iframes, in The Balance sub-account
+(location `G1x85VlfGNcTwMk51vnh`). Edit the questions in GHL (Sites > Forms / Surveys), not here.
+`https://link.msgsndr.com/js/form_embed.js` resizes the iframes to fit.
 
-For the Get Help form in particular, choose a backend that stores submissions securely and
-restricts who can read them. The form asks whether it is safe to call the number given;
-make sure whoever handles intake sees that answer before calling.
+| Page | GHL form | ID |
+|---|---|---|
+| `get-help.html` | Website - Get help | `pQjuirXt1N8JR4179ts3` |
+| `contact.html` | Website - Contact | `KK0imlO8FJjHWGI2u84y` |
+| `donate.html` | Website - Donation pledge | `XZsWz7DbrzVh3lBDp0PQ` |
+| `honorary-members.html` | Website - Honorary members | `0zen2wmlfqvdvPFh32nI` |
+| `volunteer.html` | Volunteer survey | `fLbeD2uRfN5yuG1UxFwJ` (survey) |
+
+On the donate page, "Continue to payment" fills the donor's choices into the pledge form through
+its query keys (`gift_frequency`, `gift_amount`, `gift_currency`, `gift_fund`). If you rename a
+fund or dropdown option in GHL, update `FUND_LABELS` in `assets/js/main.js` to match.
+
+The GHL workflow "Website forms - tag and alert team" (free Form submitted trigger) tags each
+contact `src:website` and emails all users. Keep case details out of these forms: the Get Help
+form only asks how and when to call back. The honorary-member ID upload is a private file field.
 
 ## Amharic / English toggle
 

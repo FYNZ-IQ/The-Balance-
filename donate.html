@@ -76,8 +76,7 @@
 
 <section class="section">
   <div class="wrap">
-    <form class="form" method="post" action="#" data-site-form id="give-form"
-          data-success="&lt;h3&gt;Thank you.&lt;/h3&gt;&lt;p&gt;We have recorded your intended gift and will send a receipt once payment is received.&lt;/p&gt;">
+    <div class="form" id="give-form">
       <h2>Choose how you would like to give</h2>
       <p class="measure mb-3">Monthly giving lets us plan therapy and casework months ahead. One-time gifts are just as welcome.</p>
 
@@ -180,22 +179,20 @@
             <p>Card and international bank giving will be available soon. Until then, please email <a href="mailto:help@thebalance-ethiopia.org">help@thebalance-ethiopia.org</a> and we will send transfer details.</p>
           </div>
         </div>
-        <div class="grid grid--2 mt-3">
-          <div class="field">
-            <label for="d-name">Your name <span class="optional">(for the receipt)</span></label>
-            <input type="text" id="d-name" name="name" autocomplete="name">
-          </div>
-          <div class="field">
-            <label for="d-email">Email <span class="optional">(for the receipt)</span></label>
-            <input type="email" id="d-email" name="email" autocomplete="email">
-          </div>
+        <h3 class="mt-4">Tell us about your gift</h3>
+        <p class="measure">Leave your name and email so we can match your payment and send a receipt. Your choices above are filled in for you.</p>
+        <div class="ghl-embed mt-3">
+          <iframe src="https://api.leadconnectorhq.com/widget/form/XZsWz7DbrzVh3lBDp0PQ" id="inline-XZsWz7DbrzVh3lBDp0PQ" title="Donation pledge"
+                  data-base-src="https://api.leadconnectorhq.com/widget/form/XZsWz7DbrzVh3lBDp0PQ"
+                  style="width:100%;height:760px;border:none"
+                  data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value=""
+                  data-activation-type="alwaysActivated" data-activation-value=""
+                  data-deactivation-type="neverDeactivate" data-deactivation-value=""
+                  data-form-name="Donation pledge" data-height="760" data-layout-iframe-id="inline-XZsWz7DbrzVh3lBDp0PQ" data-form-id="XZsWz7DbrzVh3lBDp0PQ"></iframe>
+          <p class="muted ghl-fallback">If the form does not load, call us on <a href="tel:+251907096712">+251 907 096 712</a>.</p>
         </div>
-        <div class="form-actions">
-          <button class="btn btn--secondary" type="submit">Record my gift and send a receipt</button>
-        </div>
-        <div class="form-status" hidden aria-live="polite"></div>
       </div>
-    </form>
+    </div>
   </div>
 </section>
 
@@ -284,6 +281,7 @@
     </div>
   </div>
 </footer>
+<script src="https://link.msgsndr.com/js/form_embed.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>

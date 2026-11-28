@@ -548,8 +548,9 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-4) 0; }
   border: 2px dashed #8C8579; border-radius: var(--radius); background: var(--sand);
 }
 .field input[type="file"]:focus { border-color: var(--green); outline: 3px solid var(--gold); outline-offset: 2px; }
-.role-fields { border: 1px solid var(--line) !important; border-radius: var(--radius); padding: var(--space-3) !important; background: var(--sand); }
-.role-fields[hidden] { display: none; }
 .bank-details { font-size: 1.05rem; }
 .bank-details strong { color: var(--green-dark); }
 .account-number { font-family: var(--font-sans); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.06em; color: var(--green-dark); }
+.ghl-embed { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-2); }
+.ghl-embed iframe { display: block; width: 100%; min-height: 420px; }
+.ghl-fallback { margin: var(--space-2) 0 0; font-size: 0.95rem; }

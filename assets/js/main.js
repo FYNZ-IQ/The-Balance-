@@ -2,10 +2,9 @@
    Everything on the site works without JavaScript. This file only adds:
    - mobile navigation toggle
    - Amharic/English language toggle (placeholder notice until Amharic pages exist)
-   - friendly form handling (validation + confirmation message)
-   - Donate page interactions (frequency, amount, fund, payment details)
-   - Volunteer page role pre-selection from the "For Lawyers" / "For Psychologists" buttons
-   - Volunteer page role-specific fields (lawyer licence details vs psychologist registration)
+   - Donate page interactions (frequency, amount, fund, payment details), and
+     filling the gift choices into the GoHighLevel donation form
+   The site's forms are GoHighLevel forms embedded as iframes (see README).
 */
 (function () {
   'use strict';
@@ -44,38 +43,6 @@
     var saved = window.localStorage.getItem(langKey);
     if (saved === 'am') { setLang('am'); }
   } catch (e) { /* ignore */ }
-
-  /* ---------- Forms ----------
-     Forms post to the URL in their action attribute. Until a form backend is
-     connected (see README), we show the confirmation message on the page. */
-  var forms = document.querySelectorAll('form[data-site-form]');
-  forms.forEach(function (form) {
-    form.addEventListener('submit', function (event) {
-      var status = form.querySelector('.form-status');
-      var invalid = form.querySelector(':invalid');
-      if (invalid) {
-        event.preventDefault();
-        if (status) {
-          status.hidden = false;
-          status.innerHTML = '<p class="error-text">Please check the fields marked as required.</p>';
-        }
-        invalid.focus();
-        return;
-      }
-      var endpoint = form.getAttribute('action');
-      if (!endpoint || endpoint === '#') {
-        event.preventDefault();
-        var successHtml = form.getAttribute('data-success') || '<h3>Thank you.</h3><p>We have received your message.</p>';
-        var wrapper = document.createElement('div');
-        wrapper.className = 'form-success';
-        wrapper.setAttribute('role', 'status');
-        wrapper.setAttribute('tabindex', '-1');
-        wrapper.innerHTML = successHtml;
-        form.replaceWith(wrapper);
-        wrapper.focus();
-      }
-    });
-  });
 
   /* ---------- Donate page ---------- */
   var giveCards = document.querySelectorAll('.give-card');
@@ -136,8 +103,35 @@
       });
     });
     document.querySelectorAll('input[name="fund"]').forEach(function (r) { r.addEventListener('change', updateSummary); });
+    /* Pass the choices to the GHL donation form through its query keys,
+       so the donor does not have to enter them twice. */
+    var FUND_LABELS = {
+      prison: 'Prison-based services',
+      hotline: 'The hotline',
+      home: 'Home-based therapy',
+      children: 'Child protection',
+      general: 'Where it is needed most'
+    };
+    function fillPledgeForm() {
+      var frame = document.querySelector('iframe[data-base-src]');
+      if (!frame) { return; }
+      var freq = selectedFrequency();
+      var currencyEl = document.querySelector('.give-card[data-frequency="' + freq + '"] select');
+      var fund = document.querySelector('input[name="fund"]:checked');
+      var params = new URLSearchParams({
+        gift_frequency: freq === 'monthly' ? 'Monthly' : 'One time',
+        gift_currency: currencyEl ? currencyEl.value : 'ETB',
+        gift_fund: FUND_LABELS[fund ? fund.value : 'general']
+      });
+      var amount = amountFor(freq);
+      if (amount) { params.set('gift_amount', amount); }
+      var src = frame.getAttribute('data-base-src') + '?' + params.toString();
+      if (frame.getAttribute('src') !== src) { frame.setAttribute('src', src); }
+    }
+
     if (continueBtn && payment) {
       continueBtn.addEventListener('click', function () {
+        fillPledgeForm();
         payment.hidden = false;
         payment.setAttribute('tabindex', '-1');
         payment.focus();
@@ -146,45 +140,6 @@
     }
     refreshCards();
   }
-
-  /* ---------- Volunteer page: pre-select role from path buttons ---------- */
-  function applyRoleFromHash() {
-    var hash = window.location.hash;
-    var role = hash === '#apply-lawyer' ? 'lawyer' : hash === '#apply-psychologist' ? 'psychologist' : null;
-    if (!role) { return; }
-    var radio = document.querySelector('input[name="role"][value="' + role + '"]');
-    if (radio) { radio.checked = true; showRoleFields(); }
-  }
-  /* Show only the fields for the chosen role, and make them required.
-     Without JavaScript both sets are shown and none of them is required. */
-  var roleFieldsets = document.querySelectorAll('[data-role-fields]');
-  function showRoleFields() {
-    if (!roleFieldsets.length) { return; }
-    var checked = document.querySelector('input[name="role"]:checked');
-    var role = checked ? checked.value : null;
-    roleFieldsets.forEach(function (fs) {
-      var active = fs.getAttribute('data-role-fields') === role;
-      fs.hidden = !active;
-      fs.disabled = !active;
-      fs.querySelectorAll('[data-required]').forEach(function (el) { el.required = active; });
-    });
-  }
-  document.querySelectorAll('input[name="role"]').forEach(function (r) {
-    r.addEventListener('change', showRoleFields);
-  });
-  showRoleFields();
-
-  /* Lawyer licence number: six digits shown as 1234/56. */
-  var licenceInput = document.getElementById('v-licence-lawyer');
-  if (licenceInput) {
-    licenceInput.addEventListener('input', function () {
-      var digits = licenceInput.value.replace(/[^0-9]/g, '').slice(0, 6);
-      licenceInput.value = digits.length > 4 ? digits.slice(0, 4) + '/' + digits.slice(4) : digits;
-    });
-  }
-
-  applyRoleFromHash();
-  window.addEventListener('hashchange', applyRoleFromHash);
 
   /* ---------- Footer year ---------- */
   var year = document.getElementById('year');
