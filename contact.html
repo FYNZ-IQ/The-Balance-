@@ -85,35 +85,15 @@
     <div>
       <h2>Send a message</h2>
       <p class="measure">For general enquiries, partnerships, press, and volunteering questions. If you need help, please use the <a href="get-help.html">Get Help</a> form instead so we can reach you faster.</p>
-      <form class="form mt-3" method="post" action="#" data-site-form
-            data-success="&lt;h3&gt;Thank you.&lt;/h3&gt;&lt;p&gt;We have received your message and will reply during office hours.&lt;/p&gt;">
-        <div class="field">
-          <label for="c-name">Name</label>
-          <input type="text" id="c-name" name="name" required autocomplete="name">
-        </div>
-        <div class="field">
-          <label for="c-contact">Email or phone</label>
-          <input type="text" id="c-contact" name="contact" required>
-        </div>
-        <div class="field">
-          <label for="c-topic">This is about</label>
-          <select id="c-topic" name="topic">
-            <option value="general">A general question</option>
-            <option value="partnership">A partnership or referral</option>
-            <option value="press">Press or research</option>
-            <option value="volunteer">Volunteering</option>
-            <option value="donation">A donation</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="c-message">Message</label>
-          <textarea id="c-message" name="message" rows="5" required></textarea>
-        </div>
-        <div class="form-actions">
-          <button class="btn btn--secondary" type="submit">Send message</button>
-        </div>
-        <div class="form-status" hidden aria-live="polite"></div>
-      </form>
+      <div class="ghl-embed mt-3">
+        <iframe src="https://api.leadconnectorhq.com/widget/form/KK0imlO8FJjHWGI2u84y" id="inline-KK0imlO8FJjHWGI2u84y" title="Contact"
+              style="width:100%;height:640px;border:none"
+              data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value=""
+              data-activation-type="alwaysActivated" data-activation-value=""
+              data-deactivation-type="neverDeactivate" data-deactivation-value=""
+              data-form-name="Contact" data-height="640" data-layout-iframe-id="inline-KK0imlO8FJjHWGI2u84y" data-form-id="KK0imlO8FJjHWGI2u84y"></iframe>
+        <p class="muted ghl-fallback">If the form does not load, call us on <a href="tel:+251907096712">+251 907 096 712</a>.</p>
+      </div>
     </div>
     <div class="two-up__art art">
       <img src="assets/img/window.svg" alt="" width="400" height="300">
@@ -179,6 +159,7 @@
     </div>
   </div>
 </footer>
+<script src="https://link.msgsndr.com/js/form_embed.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>
