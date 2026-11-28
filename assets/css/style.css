@@ -198,7 +198,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-4) 0; }
   text-decoration: none; color: var(--green-dark);
   margin-right: auto; min-height: var(--tap);
 }
-.brand__mark { width: 3.25rem; height: auto; flex: none; }
+.brand__mark { height: 2.25rem; width: auto; flex: none; }
 .brand__name {
   font-family: var(--font-serif); font-size: 1.15rem; line-height: 1.1; white-space: nowrap;
 }
@@ -240,12 +240,13 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-4) 0; }
 .site-nav a:hover { background: var(--green-soft); }
 .site-nav a[aria-current="page"] { font-weight: 700; box-shadow: inset 4px 0 0 var(--gold); }
 
-@media (min-width: 75em) {
+@media (min-width: 85em) {
   .site-header .wrap { width: min(100% - 2.5rem, 90rem); }
   .site-header__bar { gap: 0.75rem; flex-wrap: nowrap; }
   .nav-toggle { display: none; }
   .site-nav { display: block; padding: 0; order: 0; margin-left: auto; margin-right: 0.5rem; }
-  .brand { margin-right: 0; }
+  .brand { margin-right: 0; flex: none; }
+  .brand__name { white-space: normal; max-width: 8.5rem; font-size: 1.05rem; }
   .site-nav ul { flex-direction: row; gap: 0.1rem; }
   .site-nav a { border-bottom: 0; padding: 0.5rem 0.5rem; font-size: 0.92rem; white-space: nowrap; }
   .site-nav a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--gold); border-radius: 0; }
@@ -507,6 +508,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-4) 0; }
 .footer-grid { display: grid; gap: var(--space-4); }
 @media (min-width: 48em) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
 .footer-brand .brand { color: var(--white); margin-bottom: 0.75rem; }
+.footer-brand .brand__mark { height: 2.75rem; background: var(--sand); border-radius: 0.5rem; padding: 0.2rem 0.35rem; box-sizing: content-box; }
 .footer-brand .brand__name small { color: rgba(255,255,255,0.7); }
 .footer-brand p { color: rgba(255,255,255,0.8); font-size: 0.98rem; }
 .footer-bottom { border-top: 1px solid rgba(255,255,255,0.2); margin-top: var(--space-4); padding-top: var(--space-3); font-size: 0.9rem; color: rgba(255,255,255,0.75); display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; }
@@ -539,3 +541,15 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-4) 0; }
 @media (min-width: 52em) { .hero--home .hero__inner { grid-template-columns: 1.1fr 1fr; } }
 .photo-band { padding: 0 0 var(--space-4); }
 .photo-band img { width: 100%; height: auto; border-radius: var(--radius); display: block; }
+
+/* File attachments and role-specific fieldsets (Volunteer, Honorary Members) */
+.field input[type="file"] {
+  display: block; width: 100%; font: inherit; padding: 0.6rem; min-height: 3rem;
+  border: 2px dashed #8C8579; border-radius: var(--radius); background: var(--sand);
+}
+.field input[type="file"]:focus { border-color: var(--green); outline: 3px solid var(--gold); outline-offset: 2px; }
+.role-fields { border: 1px solid var(--line) !important; border-radius: var(--radius); padding: var(--space-3) !important; background: var(--sand); }
+.role-fields[hidden] { display: none; }
+.bank-details { font-size: 1.05rem; }
+.bank-details strong { color: var(--green-dark); }
+.account-number { font-family: var(--font-sans); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.06em; color: var(--green-dark); }

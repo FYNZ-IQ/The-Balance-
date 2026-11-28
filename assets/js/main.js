@@ -5,6 +5,7 @@
    - friendly form handling (validation + confirmation message)
    - Donate page interactions (frequency, amount, fund, payment details)
    - Volunteer page role pre-selection from the "For Lawyers" / "For Psychologists" buttons
+   - Volunteer page role-specific fields (lawyer licence details vs psychologist registration)
 */
 (function () {
   'use strict';
@@ -152,8 +153,36 @@
     var role = hash === '#apply-lawyer' ? 'lawyer' : hash === '#apply-psychologist' ? 'psychologist' : null;
     if (!role) { return; }
     var radio = document.querySelector('input[name="role"][value="' + role + '"]');
-    if (radio) { radio.checked = true; }
+    if (radio) { radio.checked = true; showRoleFields(); }
   }
+  /* Show only the fields for the chosen role, and make them required.
+     Without JavaScript both sets are shown and none of them is required. */
+  var roleFieldsets = document.querySelectorAll('[data-role-fields]');
+  function showRoleFields() {
+    if (!roleFieldsets.length) { return; }
+    var checked = document.querySelector('input[name="role"]:checked');
+    var role = checked ? checked.value : null;
+    roleFieldsets.forEach(function (fs) {
+      var active = fs.getAttribute('data-role-fields') === role;
+      fs.hidden = !active;
+      fs.disabled = !active;
+      fs.querySelectorAll('[data-required]').forEach(function (el) { el.required = active; });
+    });
+  }
+  document.querySelectorAll('input[name="role"]').forEach(function (r) {
+    r.addEventListener('change', showRoleFields);
+  });
+  showRoleFields();
+
+  /* Lawyer licence number: six digits shown as 1234/56. */
+  var licenceInput = document.getElementById('v-licence-lawyer');
+  if (licenceInput) {
+    licenceInput.addEventListener('input', function () {
+      var digits = licenceInput.value.replace(/[^0-9]/g, '').slice(0, 6);
+      licenceInput.value = digits.length > 4 ? digits.slice(0, 4) + '/' + digits.slice(4) : digits;
+    });
+  }
+
   applyRoleFromHash();
   window.addEventListener('hashchange', applyRoleFromHash);
 
