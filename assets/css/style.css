@@ -554,3 +554,9 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-4) 0; }
 .ghl-embed { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-2); }
 .ghl-embed iframe { display: block; width: 100%; min-height: 420px; }
 .ghl-fallback { margin: var(--space-2) 0 0; font-size: 0.95rem; }
+.role-bar { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; background: var(--sand); border: 2px solid var(--line); border-radius: var(--radius); padding: var(--space-2) var(--space-3); }
+.role-bar[hidden] { display: none; }
+.role-bar[data-chosen="true"] { border-color: var(--green); background: var(--green-soft); }
+.role-bar label { font-weight: 600; color: var(--green-dark); }
+.role-bar select { flex: 1 1 16rem; min-width: 0; max-width: 100%; min-height: 3rem; border: 2px solid #8C8579; border-radius: 10px; padding: 0.5rem 0.8rem; font: inherit; background: var(--white); }
+.role-bar__status { flex: 1 1 100%; margin: 0; }

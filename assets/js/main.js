@@ -142,16 +142,32 @@
   }
 
   /* ---------- Volunteer page ----------
-     "Apply as ..." buttons pre-select the role in the GHL volunteer survey
-     through its role_applied_for query key. Links to #apply-lawyer and
-     #apply-psychologist from other pages do the same. */
+     The role bar above the GHL survey shows, in plain text, which role the
+     applicant is applying for. "Apply as ..." buttons and the dropdown
+     pre-select that role in the survey through its role_applied_for
+     query key. Links to #apply-lawyer and #apply-psychologist do the same. */
   var survey = document.querySelector('iframe[data-base-src*="/survey/"]');
+  var roleBar = document.getElementById('role-bar');
+  var roleSelect = document.getElementById('role-select');
+  var roleStatus = document.getElementById('role-status');
   function selectRole(role) {
-    if (!survey || !role) { return; }
-    var src = survey.getAttribute('data-base-src') + '?role_applied_for=' + encodeURIComponent(role);
+    if (!survey) { return; }
+    if (roleSelect) { roleSelect.value = role || ''; }
+    if (roleStatus) {
+      roleStatus.textContent = role
+        ? 'You are applying as: ' + role + '. This is already filled in on the form below.'
+        : 'Choose your role here or in the form below.';
+    }
+    if (roleBar) { roleBar.setAttribute('data-chosen', role ? 'true' : 'false'); }
+    var base = survey.getAttribute('data-base-src');
+    var src = role ? base + '?role_applied_for=' + encodeURIComponent(role) : base;
     if (survey.getAttribute('src') !== src) { survey.setAttribute('src', src); }
   }
   if (survey) {
+    if (roleBar) { roleBar.hidden = false; }
+    if (roleSelect) {
+      roleSelect.addEventListener('change', function () { selectRole(roleSelect.value); });
+    }
     document.querySelectorAll('[data-apply-role]').forEach(function (link) {
       link.addEventListener('click', function () { selectRole(link.getAttribute('data-apply-role')); });
     });
