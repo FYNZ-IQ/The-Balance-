@@ -141,6 +141,24 @@
     refreshCards();
   }
 
+  /* ---------- Volunteer page ----------
+     "Apply as ..." buttons pre-select the role in the GHL volunteer survey
+     through its role_applied_for query key. Links to #apply-lawyer and
+     #apply-psychologist from other pages do the same. */
+  var survey = document.querySelector('iframe[data-base-src*="/survey/"]');
+  function selectRole(role) {
+    if (!survey || !role) { return; }
+    var src = survey.getAttribute('data-base-src') + '?role_applied_for=' + encodeURIComponent(role);
+    if (survey.getAttribute('src') !== src) { survey.setAttribute('src', src); }
+  }
+  if (survey) {
+    document.querySelectorAll('[data-apply-role]').forEach(function (link) {
+      link.addEventListener('click', function () { selectRole(link.getAttribute('data-apply-role')); });
+    });
+    var hashRoles = { '#apply-lawyer': 'Lawyer', '#apply-psychologist': 'Psychologist or counsellor' };
+    if (hashRoles[window.location.hash]) { selectRole(hashRoles[window.location.hash]); }
+  }
+
   /* ---------- Footer year ---------- */
   var year = document.getElementById('year');
   if (year) { year.textContent = String(new Date().getFullYear()); }

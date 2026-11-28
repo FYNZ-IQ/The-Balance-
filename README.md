@@ -16,7 +16,7 @@ providing free integrated legal aid and psychological care.
 | `who-we-serve.html` | Who We Serve (six situation-based entry points with anchors) |
 | `get-help.html` | Get Help (client intake: steps, cost, eligibility, confidentiality, four contact routes, form) |
 | `honorary-members.html` | Honorary Members (registration for companies and organisations, with national ID upload) |
-| `volunteer.html` | Volunteer (separate paths for lawyers and psychologists, one application form) |
+| `volunteer.html` | Volunteer (detailed paths for lawyers and psychologists, cards for six other roles, one GHL survey; "Apply as" buttons pre-select the role) |
 | `donate.html` | Donate (monthly default and one-time side by side, four designated funds, transparency) |
 | `impact.html` | Impact & Reports |
 | `advocacy.html` | Advocacy & Documentation |
