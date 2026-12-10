@@ -15,7 +15,8 @@ providing free integrated legal aid and psychological care.
 | `what-we-do.html` | What We Do (legal column, integrated model, psychological column) |
 | `who-we-serve.html` | Who We Serve (six situation-based entry points with anchors) |
 | `get-help.html` | Get Help (client intake: steps, cost, eligibility, confidentiality, four contact routes, form) |
-| `honorary-members.html` | Honorary Members (registration for companies and organisations, with national ID upload) |
+| `honorary-members.html` | Honorary Members (public page: explains membership is by invitation, no form) |
+| `honorary-invite-121fb71c.html` | Honorary member registration, invitation only (form with national ID upload). Not linked from the site, `noindex`. Share its link only with invitees |
 | `volunteer.html` | Volunteer (detailed paths for lawyers and psychologists, cards for six other roles, one GHL survey; "Apply as" buttons pre-select the role) |
 | `donate.html` | Donate (monthly default and one-time side by side, four designated funds, transparency) |
 | `impact.html` | Impact & Reports |
@@ -108,7 +109,7 @@ All forms are GoHighLevel (GHL) forms embedded as iframes, in The Balance sub-ac
 | `get-help.html` | Website - Get help | `pQjuirXt1N8JR4179ts3` |
 | `contact.html` | Website - Contact | `KK0imlO8FJjHWGI2u84y` |
 | `donate.html` | Website - Donation pledge | `XZsWz7DbrzVh3lBDp0PQ` |
-| `honorary-members.html` | Website - Honorary members | `0zen2wmlfqvdvPFh32nI` |
+| `honorary-invite-121fb71c.html` | Website - Honorary members | `0zen2wmlfqvdvPFh32nI` |
 | `volunteer.html` | Volunteer survey | `fLbeD2uRfN5yuG1UxFwJ` (survey) |
 
 On the donate page, "Continue to payment" fills the donor's choices into the pledge form through
@@ -118,6 +119,10 @@ fund or dropdown option in GHL, update `FUND_LABELS` in `assets/js/main.js` to m
 The GHL workflow "Website forms - tag and alert team" (free Form submitted trigger) tags each
 contact `src:website` and emails all users. Keep case details out of these forms: the Get Help
 form only asks how and when to call back. The honorary-member ID upload is a private file field.
+
+Honorary membership is by invitation. Send invitees
+`https://thebalanceorg.com/honorary-invite-121fb71c.html`. Do not link that page from the site. If the
+link spreads too widely, rename the file to a new random name and send the new link to future invitees.
 
 ## Amharic / English toggle
 
